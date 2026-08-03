@@ -1,43 +1,23 @@
-﻿# Bases de donnees et journaux SQLite
+node_modules/
+dist/
+release/
+*.log
+.DS_Store
+Thumbs.db
+
+# Données métier et configuration locale
+data/*
+!data/.gitkeep
+backups/*
+!backups/.gitkeep
+exports/*
+!exports/.gitkeep
+
+# Fichiers historiques Python et exécutables locaux
 *.db
 *.db-wal
 *.db-shm
 *.sqlite
 *.sqlite3
-
-# Sauvegardes de l'application
-Sauvegardes/
-sauvegardes/
-backups/
-
-# Configuration locale contenant les chemins reels
-config_ao.json
-config.local.json
-
-# Exports pouvant contenir des donnees metier
-Export*.xlsx
-Export*.xls
-exports/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-
-# Nuitka et executables
-build/
-*.build/
-*.dist/
-*.onefile-build/
 *.exe
-
-# IDE et fichiers temporaires
-.vscode/
-.idea/
-*.tmp
-*.log
-~$*
-.DS_Store
-Thumbs.db
+*.msi

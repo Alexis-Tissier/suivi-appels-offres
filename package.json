@@ -1,0 +1,63 @@
+{
+  "name": "suivi-appels-offres",
+  "version": "1.1.0",
+  "description": "Application professionnelle de suivi des appels d'offres, locale et compatible Windows.",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "author": "Alexis Tissier",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "node scripts/start.mjs",
+    "desktop": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win nsis portable",
+    "check:server": "node --check server.mjs && node --check scripts/dev.mjs && node --check scripts/start.mjs && node --check desktop/main.cjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3",
+    "vite": "8.1.5"
+  },
+  "build": {
+    "appId": "fr.alexis-tissier.suivi-ao",
+    "productName": "Suivi AO",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "server.mjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Suivi-AO-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Suivi AO"
+    }
+  }
+}
